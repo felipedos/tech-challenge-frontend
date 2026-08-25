@@ -1,664 +1,274 @@
-TechBlog — Front-end
+# 🚀 Tech Challenge - Plataforma Dinâmica de Blogging (Front-end)
 
-Front-end desenvolvido em React para o Tech Challenge — Fase 03.
+### 🎓 FIAP - Full Stack Development
+**Pós-Tech** | **Turma:** 9FSDT | **Grupo:** 68
 
-A aplicação fornece a interface para gerenciamento e leitura de posts, incluindo busca, criação, edição, exclusão e autenticação para acesso às funcionalidades administrativas.
+---
 
-Tecnologias
+## 👥 Integrantes do Grupo 68
 
-React
+*   **Rodrigo Nose de Camargo**  
+    📧 [rodrigocamargo.dev@gmail.com](mailto:rodrigocamargo.dev@gmail.com)  
+    🔗 [GitHub Profile](https://github.com/rodrigocamargodev)
 
-Vite
+*   **Felipe de Oliveira de Souza**  
+    🔗 [GitHub Profile](https://github.com/felipedos)
 
-React Router
+---
 
-Axios
+## 📝 Descrição do Projeto
 
-Styled Components
+Após a evolução e a refatoração da camada de persistência e serviços no Back-end com Node.js, esta aplicação representa a entrega da **interface gráfica robusta, intuitiva e eficiente** desenvolvida em React para o **Tech Challenge — Fase 03**. 
 
-Lucide React
+O principal objetivo do projeto é o fornecimento de uma interface de usuário de alta performance, responsiva e acessível, que serve como canal de transmissão de conteúdos de docentes para alunos da rede pública de ensino a nível nacional. A aplicação realiza o consumo e a orquestração assíncrona de uma API REST, blindando páginas administrativas por meio de mecanismos de autenticação e gerenciamento de estado global.
 
-Docker
+---
 
-Nginx
+## 🏗️ Arquitetura e Estrutura do Sistema
 
-Requisitos do desafio atendidos
+A aplicação adota as melhores práticas de mercado através do ecossistema React, utilizando componentes funcionais, hooks nativos e o desacoplamento de responsabilidades em diretórios bem definidos:
 
-O projeto atende aos principais requisitos definidos para o Front-end:
-
-Página principal com lista de posts.
-
-Busca por palavra-chave.
-
-Página de leitura completa do post.
-
-Página de criação de posts.
-
-Página de edição de posts.
-
-Página administrativa.
-
-Exclusão de posts.
-
-Login para professores.
-
-Proteção das páginas de criação, edição e administração.
-
-Layout responsivo.
-
-Integração REST com o back-end.
-
-Utilização de React e componentes funcionais.
-
-Utilização de hooks.
-
-Documentação técnica no README.
-
-Pré-requisitos
-
-Antes de executar o projeto, certifique-se de possuir os seguintes programas instalados:
-
-Node.js
-
-npm
-
-Git
-
-Para executar utilizando Docker:
-
-Docker Desktop
-
-Docker Compose
-
-Verificando as instalações
-
-Node.js:
-
-node --version
-
-npm:
-
-npm --version
-
-Git:
-
-git --version
-
-Docker:
-
-docker --version
-
-Docker Compose:
-
-docker compose version
-
-Clonando o projeto
-
-Clone o repositório:
-
-git clone <URL_DO_REPOSITORIO>
-
-Entre na pasta do projeto:
-
-cd <NOME_DO_PROJETO>
-
-Instalação das dependências
-
-Após clonar o projeto, instale as dependências do Front-end:
-
-npm install
-
-Esse comando instala todas as dependências definidas no package.json.
-
-Configuração da API
-
-O Front-end utiliza uma variável de ambiente para definir o endereço do back-end.
-
-Crie um arquivo:
-
-.env
-
-na raiz do projeto.
-
-A configuração padrão utilizada pelo projeto é:
-
-VITE_API_URL=http://localhost:3000
-
-Portanto, considerando o ambiente local:
-
-Front-end: http://localhost:5173
-Back-end:  http://localhost:3000
-
-Arquivo .env.example
-
-Para facilitar a configuração por outros desenvolvedores, recomenda-se manter no repositório um arquivo:
-
-.env.example
-
-com:
-
-VITE_API_URL=http://localhost:3000
-
-O arquivo .env pode então ser criado a partir dele.
-
-Linux/macOS
-
-cp .env.example .env
-
-Windows PowerShell
-
-Copy-Item .env.example .env
-
-Depois, confira o conteúdo do .env:
-
-VITE_API_URL=http://localhost:3000
-
-O arquivo .env não deve conter informações que você não deseja versionar. Caso existam informações sensíveis, adicione o arquivo ao .gitignore.
-
-Executando em ambiente de desenvolvimento
-
-Depois de instalar as dependências e configurar o .env, execute:
-
-npm run dev
-
-O Vite iniciará o servidor de desenvolvimento.
-
-A aplicação ficará disponível em:
-
-http://localhost:5173
-
-Build de produção
-
-Para gerar a versão de produção:
-
-npm run build
-
-Os arquivos gerados pelo Vite serão colocados no diretório de build configurado pelo projeto.
-
-Para verificar se o projeto consegue ser compilado corretamente:
-
-npm run build
-
-Docker
-
-O projeto possui uma configuração Docker utilizando um build multistage com Node.js e Nginx.
-
-Arquitetura
-
-Durante a construção da imagem:
-
-O Node.js instala as dependências.
-
-O projeto React é compilado com npm run build.
-
-Os arquivos gerados pelo Vite são armazenados em dist.
-
-Os arquivos de dist são copiados para o Nginx.
-
-O Nginx disponibiliza a aplicação na porta 80 do container.
-
-A porta 80 do container é mapeada para a porta 5173 da máquina local.
-
-Máquina local                 Container
-
-localhost:5173  ───────────►  Nginx:80
-                                   │
-                                   ▼
-                              React/Vite
-
-Subir o Front-end com Docker
-
-Certifique-se de que o Docker Desktop esteja em execução.
-
-Na raiz do projeto, execute:
-
-docker compose up --build
-
-O parâmetro --build garante que a imagem seja reconstruída antes da execução.
-
-Após a inicialização, acesse:
-
-http://localhost:5173
-
-Executar em segundo plano
-
-Para executar o container em segundo plano:
-
-docker compose up --build -d
-
-Verificar o container
-
-docker compose ps
-
-O container utilizado pelo projeto é:
-
-tech_blog_frontend
-
-Também é possível verificar através de:
-
-docker ps
-
-Parar o Front-end
-
-docker compose down
-
-Reconstruir a aplicação
-
-Sempre que forem realizadas alterações no código que precisam ser incorporadas ao build da imagem, execute:
-
-docker compose up --build
-
-Portas
-
-O Docker utiliza o seguinte mapeamento:
-
-ports:
-  - "5173:80"
-
-Isso significa:
-
-5173: porta utilizada na máquina local;
-
-80: porta utilizada pelo Nginx dentro do container.
-
-Portanto, o endereço do Front-end é:
-
-http://localhost:5173
-
-Comunicação com o Back-end
-
-O Front-end utiliza o seguinte endereço para acessar o Back-end:
-
-http://localhost:3000
-
-A arquitetura local é:
-
-┌──────────────────────────────┐
-│          Navegador           │
-│                              │
-│  http://localhost:5173       │
-└──────────────┬───────────────┘
-               │
-               ▼
-┌──────────────────────────────┐
-│      Docker Container        │
-│                              │
-│       Nginx :80              │
-│                              │
-│       React / Vite           │
-└──────────────┬───────────────┘
-               │
-               │ HTTP
-               ▼
-┌──────────────────────────────┐
-│          Back-end            │
-│                              │
-│  http://localhost:3000       │
-└──────────────────────────────┘
-
-Importante: as requisições da API são realizadas pelo navegador. Por isso, localhost:3000 precisa ser acessível pela máquina onde o navegador está sendo executado.
-
-Build sem Docker
-
-Para gerar a versão de produção diretamente na máquina:
-
-npm install
-npm run build
-
-O Vite irá gerar a aplicação no diretório:
-
-dist/
-
-No ambiente Docker, esse diretório é copiado automaticamente para:
-
-/usr/share/nginx/html
-
-dentro da imagem Nginx.
-
-Endpoints utilizados
-
-Considerando o back-end utilizado pelo projeto, os seguintes endpoints são consumidos:
-
-Método
-
-Endpoint
-
-Descrição
-
-GET
-
-/posts
-
-Lista os posts
-
-GET
-
-/posts/:id
-
-Consulta um post específico
-
-GET
-
-/posts/search?termo=Node
-
-Pesquisa posts por palavra-chave
-
-POST
-
-/posts
-
-Cria um novo post
-
-PUT
-
-/posts/:id
-
-Edita um post
-
-DELETE
-
-/posts/:id
-
-Exclui um post
-
-Headers utilizados
-
-Para consultas:
-
-Authorization: aluno123
-
-Para operações de professor:
-
-Authorization: professor123
-
-Nas operações de criação e edição:
-
-Content-Type: application/json
-
-Login
-
-Como os endpoints fornecidos pelo back-end não apresentam um endpoint específico de autenticação/login, o Front-end utiliza o mecanismo de autorização existente no back-end.
-
-A senha de professor configurada para o projeto é:
-
-professor123
-
-Após o login, o Front-end armazena o token no:
-
-localStorage
-
-e utiliza esse token no header:
-
-Authorization
-
-nas requisições que necessitam de autorização.
-
-Esse mecanismo pode ser substituído posteriormente por um endpoint real de autenticação caso o back-end disponibilize essa funcionalidade.
-
-Funcionalidades
-
-Aluno
-
-O usuário sem acesso administrativo pode:
-
-visualizar os posts;
-
-pesquisar posts;
-
-abrir um post;
-
-ler o conteúdo completo.
-
-Fluxo:
-
-Home
-  │
-  ├── Busca
-  │
-  └── Leitura do post
-
-Professor
-
-O professor possui acesso às funcionalidades administrativas.
-
-Fluxo:
-
-Login
-  │
-  ▼
-Administração
-  │
-  ├── Criar post
-  │
-  ├── Editar post
-  │
-  ├── Excluir post
-  │
-  └── Ler post
-
-As páginas administrativas são protegidas pelo mecanismo de autenticação/autorização implementado no Front-end.
-
-Estrutura do projeto
-
+```text
 src/
 ├── api/
-│   └── api.js
-│
+│   └── api.js               # Instância centralizada do Axios e interceptors de requisição
 ├── components/
-│   ├── ErrorMessage.jsx
-│   ├── Layout.jsx
-│   ├── Loading.jsx
-│   ├── PostCard.jsx
-│   ├── PostForm.jsx
-│   └── ProtectedRoute.jsx
-│
+│   ├── ErrorMessage.jsx     # Feedback visual para tratamento de falhas e exceções de rede
+│   ├── Layout.jsx           # Estrutura visual unificada (Moldura padrão com Header/Footer)
+│   ├── Loading.jsx          # Componente reativo para feedback de carregamento assíncrono
+│   ├── PostCard.jsx         # Card para exibição resumida (Título, Autor, Descrição) de posts
+│   ├── PostForm.jsx         # Formulário unificado e reaproveitável (Criação/Edição)
+│   └── ProtectedRoute.jsx   # Guarda de rotas para Website admin
 ├── context/
-│   └── AuthContext.jsx
-│
+│   └── AuthContext.jsx      # Provedor de estado global (Context API) para persistência de sessão
 ├── pages/
-│   ├── Admin.jsx
-│   ├── CreatePost.jsx
-│   ├── EditPost.jsx
-│   ├── Home.jsx
-│   ├── Login.jsx
-│   └── Post.jsx
-│
+│   ├── Admin.jsx            # Painel geral de governança e gestão (Listar, Editar, Excluir)
+│   ├── CreatePost.jsx       # Interface com formulário para criação de novos artigos
+│   ├── EditPost.jsx         # Interface de edição com carregamento reativo de dados antigos
+│   ├── Home.jsx             # Feed público principal com listagem de posts e barra de pesquisa
+│   ├── Login.jsx            # Portal de autenticação administrativa para docentes
+│   └── Post.jsx             # Tela de visualização imersiva do conteúdo completo de um post
 ├── styles/
-│   └── global.css
-│
-├── App.jsx
-└── main.jsx
+│   └── global.css           # Estilos globais, resets e tokens visuais da aplicação
+├── App.jsx                  # Declaração, amarração das rotas dinâmicas e provedores globais
+└── main.jsx                 # Ponto de entrada definitivo da aplicação no React/Vite
+```
 
-Fluxo da aplicação
+---
 
-Fluxo do aluno
+## 🛠️ Tecnologias Utilizadas
 
-Home
-  │
-  ├── Lista de posts
-  │
-  ├── Busca por palavra-chave
-  │
-  └── Leitura completa
+*   **Biblioteca Base:** React (Componentes Funcionais e Hooks).
+*   **Ferramenta de Build:** Vite (Otimização de bundling e Hot Module Replacement).
+*   **Roteamento Dinâmico:** React Router.
+*   **Estilização e Responsividade:** CSS Global / Styled Components.
+*   **Comunicação HTTP:** Axios (Integração assíncrona com a API REST).
+*   **Suíte de Ícones:** Lucide React (Elementos visuais minimalistas).
+*   **Ambiente Isolado:** Docker e Docker Compose (Orquestração de microsserviços).
+*   **Servidor de Produção:** Nginx (Servidor web embutido no container Docker).
+*   **Automação:** GitHub Workflows (Estrutura de CI definida em `ci.yml`).
 
-Fluxo do professor
+---
 
-Login
-  │
-  ▼
-Administração
-  │
-  ├── Criar
-  │
-  ├── Editar
-  │
-  └── Excluir
+## 📋 Requisitos do Desafio Atendidos
 
-Formato dos posts
+Em conformidade com o briefing da Fase 03, a interface cumpre integralmente os requisitos funcionais e técnicos estipulados:
 
-O projeto assume que o back-end retorna os posts seguindo o formato:
+*   [x] **Página Principal (Lista de posts):** Exibição fluida de posts contendo título, autor e breve descrição, com barra de busca reativa por palavra-chave.
+*   [x] **Página de Leitura de Post:** Exibição detalhada do conteúdo completo do post selecionado através do ID.
+*   [x] **Página de Criação de Postagens:** Formulário administrativo completo com campos de título, conteúdo e autor.
+*   [x] **Página de Edição de Postagens:** Formulário reativo que carrega os dados antigos do post para modificações seguras.
+*   [x] **Página Administrativa:** Painel unificado de gestão com listagem total e botões explícitos para acionar a edição e a exclusão.
+*   [x] **Autenticação e Autorização:** Bloqueio preventivo e guarda de rotas nas páginas de criação, edição e administração de postagens, liberadas apenas mediante login válido de professores.
+*   [x] **Estilização e Responsividade:** Interface adaptável projetada para rodar com excelência tanto em dispositivos móveis quanto em desktops.
+*   [x] **Integração com Back-End:** Acoplamento completo com os métodos REST utilizando variáveis de ambiente.
+*   [x] **Documentação Técnica:** README estruturado contendo setup inicial, arquitetura da aplicação e guia de uso.
 
+---
+
+## ⚙️ Configuração do Ambiente (Variáveis de Ambiente)
+
+O Front-end utiliza variáveis de ambiente para mapear e consumir dinamicamente as rotas do back-end. Crie um arquivo chamado `.env` na raiz do projeto. O repositório já inclui o arquivo de exemplo `.env.example` para replicação ágil:
+
+**Linux / macOS:**
+```bash
+cp .env.example .env
+```
+
+**Windows (PowerShell):**
+```powershell
+Copy-Item .env.example .env
+```
+
+Abra o arquivo `.env` gerado e certifique-se de que a URL aponta para a porta de execução da sua API local:
+```env
+VITE_API_URL=http://localhost:3000
+```
+
+### 🗺️ Mapeamento de Portas e Ambiente Local
+
+| Ambiente | URL Padrão | Responsabilidade |
+| :--- | :--- | :--- |
+| **Front-end** | `http://localhost:5173` | Interface Gráfica do Usuário (React/Vite) |
+| **Back-end** | `http://localhost:3000` | API REST e Persistência de Dados (MongoDB) |
+
+> ⚠️ **Atenção:** O arquivo `.env` está configurado no `.gitignore` do projeto para mitigar o vazamento de configurações ou credenciais locais de máquina no versionamento do GitHub.
+
+---
+
+## 🚦 Guia de Execução
+
+### Pré-requisitos
+Antes de executar o projeto, certifique-se de possuir instalado em sua máquina:
+*   **Modo Nativo:** Node.js (v20+), npm e Git.
+*   **Modo Isolado:** Docker Desktop e Docker Compose ativos em segundo plano.
+
+Para validar se as suas ferramentas locais cumprem os requisitos mínimos de versão, execute no terminal:
+```bash
+node --version
+npm --version
+git --version
+docker --version
+docker compose version
+```
+
+### 🎛️ Clonando o Repositório
+```bash
+git clone <URL_DO_REPOSITORIO>
+cd <NOME_DO_PROJETO>
+```
+
+### 🔌 Opção 1: Inicialização via Docker Compose (Recomendado)
+A aplicação possui uma configuração Docker utilizando **Build Multistage** com Node.js e Nginx. Durante o processo de build, o Node instala as dependências e compila os arquivos do React, gerando uma pasta de distribuição estática `/dist`. Na sequência, o Nginx assume esses arquivos na pasta interna `/usr/share/nginx/html` e disponibiliza a aplicação na porta `80` do container, mapeada para a porta `5173` da máquina local.
+
+```
+Máquina Local Localhost                Container Docker
+┌──────────────────────┐              ┌────────────────┐
+│ http://localhost:5173├─────────────►│    Nginx:80    │
+└──────────────────────┘              └───────┬────────┘
+                                              │ [React/Vite /dist]
+                                              ▼
+                                      tech_blog_frontend
+```
+
+Para compilar a imagem e subir o serviço do Front-end em primeiro ou segundo plano, execute:
+```bash
+# Execução padrão com logs no terminal
+docker compose up --build
+
+# Execução em segundo plano (Detached Mode)
+docker compose up --build -d
+```
+Acesse a aplicação imediatamente em: **`http://localhost:5173`**
+
+### 💻 Opção 2: Inicialização Nativa Local (Ambiente de Desenvolvimento)
+Caso prefira rodar a suíte diretamente no ecossistema local da sua máquina, utilize os comandos do gerenciador de pacotes:
+
+```bash
+# 1. Instalação das dependências mapeadas no package.json
+npm install
+
+# 2. Execução do servidor de desenvolvimento do Vite
+npm run dev
+```
+A aplicação ficará disponível em: `http://localhost:5173`
+
+#### Build de Production Local (Sem Docker)
+Para verificar a integridade da compilação ou gerar a build de produção diretamente na máquina sem contêineres, rode:
+```bash
+npm run build
+```
+Os arquivos otimizados e minificados serão depositados no diretório `/dist`.
+
+---
+
+## 🛡️ Sistema de Autenticação e Controle de Acesso
+
+Atendendo às especificações do desafio, a aplicação valida o tráfego do usuário através do cabeçalho HTTP (`Authorization Header`). Como o back-end fornecido opera de forma simplificada e não apresenta um endpoint dedicado de autenticação/login, o Front-end utiliza o mecanismo de autorização estática existente no ecossistema:
+
+*   **Senha Administrativa do Projeto:** `professor123`
+*   **Fluxo do Aluno (Acesso Público):** Permite visualizar o feed de posts, realizar buscas por palavra-chave na API e abrir artigos para leitura completa de forma livre.
+*   **Fluxo do Professor (Acesso Privado):** Ao inserir as credenciais na página de `/login`, o Front-end armazena o token de forma segura no `localStorage` do navegador. A partir deste momento, o estado global injeta esse token no cabeçalho `Authorization` de todas as requisições assíncronas privadas.
+
+As páginas de **Criação**, **Edição** e o **Painel Admin** são blindadas por um componente guarda de rotas (`ProtectedRoute.jsx`), que redireciona tentativas de acesso por URL direta de volta para a tela de autenticação caso o token não seja detectado no navegador.
+
+---
+
+## 🛣️ Guia de Uso das APIs (Endpoints REST Consumidos)
+
+As requisições disparadas pela biblioteca Axios na camada de integração realizam a comunicação direta com as seguintes rotas da API:
+
+| Método | Endpoint | Descrição da Operação | Header de Autorização Esperado |
+| :--- | :--- | :--- | :--- |
+| **GET** | `/posts` | Lista todos os posts disponíveis na Home | `Authorization: aluno123` |
+| **GET** | `/posts/:id` | Consulta os dados completos de um post selecionado | `Authorization: aluno123` |
+| **GET** | `/posts/search?termo=Node` | Filtra posts por palavra-chave na busca | `Authorization: aluno123` |
+| **POST** | `/posts` | Envia o formulário de criação de um novo post | `Authorization: professor123` |
+| **PUT** | `/posts/:id` | Envia as alterações do post editado ao servidor | `Authorization: professor123` |
+| **DELETE** | `/posts/:id` | Remove um post específico na página administrativa | `Authorization: professor123` |
+
+> 💡 *Nota:* Nas operações de gravação de dados (`POST` e `PUT`), a aplicação injeta automaticamente o cabeçalho `Content-Type: application/json` para o envio correto do payload.
+
+### 📝 Formato do Modelo de Post (JSON)
+O front-end assume que o back-end retorna e processa os dados sob a seguinte estrutura de propriedades:
+```json
 {
   "_id": "id-do-post",
   "titulo": "Criar API",
   "conteudo": "Criando uma API utilizando Node.js",
   "autor": "Felipe Souza"
 }
+```
 
-Caso o back-end retorne nomes de campos diferentes, o mapeamento deverá ser ajustado nos componentes responsáveis pela apresentação dos posts.
+---
 
-Integração com o Back-end
+## 🛠️ Troubleshooting (Resolução de Problemas)
 
-A comunicação entre Front-end e Back-end é realizada através de requisições HTTP utilizando a API REST.
+### 1. `npm` não é reconhecido como um comando válido
+Verifique se a instalação do Node.js inseriu os caminhos binários de forma correta nas variáveis de ambiente do seu sistema operacional (`PATH`). Execute `node --version`. Caso o comando falhe, reinstale o Node.js e certifique-se de reiniciar o seu terminal para atualizar as permissões.
 
-O endereço base é definido através da variável:
-
-VITE_API_URL
-
-Exemplo:
-
-VITE_API_URL=http://localhost:3000
-
-Isso permite alterar o endereço do back-end sem precisar modificar diretamente o código-fonte da aplicação.
-
-Troubleshooting
-
-npm não é reconhecido
-
-Verifique se o Node.js está instalado:
-
-node --version
-
-Caso o comando não seja reconhecido, instale o Node.js e reinicie o terminal.
-
-Erro ao instalar dependências
-
-Tente:
-
-npm install
-
-Caso exista algum problema relacionado ao cache:
-
+### 2. Falhas Críticas de Integridade ou Cache ao rodar `npm install`
+Problemas com o cache local do gerenciador de pacotes podem corromper instalações. Limpe o cache de forma imperativa e repita o processo:
+```bash
 npm cache clean --force
-
-Depois:
-
 npm install
+```
 
-Front-end não consegue acessar o back-end
+### 3. A aplicação carrega, mas os posts não são exibidos (Falha de Comunicação)
+* Certifique-se de que o microsserviço de Back-end está ativado e rodando com sucesso na porta `3000`.
+* Abra o seu arquivo `.env` local na raiz do projeto e confirme se a linha `VITE_API_URL=http://localhost:3000` está escrita corretamente e sem espaços em branco.
 
-Verifique se o back-end está em execução.
+### 4. Erros de Bloqueio de CORS no Navegador
+Por estarem alocados em portas e origens diferentes (`5173` e `3000`), as requisições HTTP disparadas pelo navegador do usuário serão bloqueadas pelo sistema de segurança caso o Back-end não esteja explicitamente configurado com um middleware de CORS ativo para aceitar requisições provenientes da URL do Front-end.
 
-O endereço esperado é:
+### 5. Conflito de Porta Local: Porta 5173 já está sendo utilizada
+Caso outro processo ou container antigo esteja ocupando a porta 5173 da sua máquina local, você deve derrubar a tarefa antiga ou alterar o mapeamento de chaves da propriedade `ports` (Ex: alterando para `"5174:80"`) no arquivo `docker-compose.yml` do projeto antes de tentar erguer o container novamente.
 
-http://localhost:3000
+---
 
-Também confira o arquivo:
+## 🧰 Guia Rápido de Referência de Comandos
 
-.env
+| Objetivo Técnico | Ambiente Local Nativo | Ambiente Docker Container |
+| :--- | :--- | :--- |
+| **Instalar Dependências** | `npm install` | *(Executado internamente no build)* |
+| **Rodar em Desenvolvimento** | `npm run dev` | `docker compose up --build` |
+| **Rodar em Segundo Plano** | *N/A* | `docker compose up --build -d` |
+| **Verificar Status de Serviços** | *N/A* | `docker compose ps` (ou `docker ps`) |
+| **Compilar Versão Final** | `npm run build` | *(Gerado automaticamente na pasta `/dist`)* |
+| **Encerrar e Limpar o Ambiente** | `Ctrl + C` | `docker compose down` |
 
-e confirme:
+---
 
-VITE_API_URL=http://localhost:3000
+## 👥 Relato de Experiências e Desafios da Equipe
 
-Erro de CORS
+### 🔄 1. A Transição da Baixa Plataforma (OutSystems) para Código Puro em React
+Assim como ocorreu no desenvolvimento do Back-end, migrar a mentalidade de construção de componentes visuais do OutSystems para código puro em React representou um grande amadurecimento técnico para a equipe. Gerenciar o fluxo de ciclo de vida de componentes através de **Hooks funcionais** nos deu um controle cirúrgico sobre quando renderizar a tela, tornando a aplicação incrivelmente mais performática do que em uma solução *low-code*.
 
-Caso o navegador apresente erro de CORS, verifique a configuração de CORS do back-end.
+### 🏗️ 2. Gerenciamento de Estado Global sem Inflar o Bundle (Context API)
+O briefing do desafio abriu margem para a utilização de ferramentas de gerenciamento de estado como Redux ou Context API. Avaliando os requisitos de agilidade do Vite, optamos estrategicamente por utilizar a **Context API** nativa do React. Isso permitiu criar o `AuthContext.jsx` para distribuir o estado de autenticação por toda a árvore de componentes de forma enxuta, sem a necessidade de instalar bibliotecas pesadas de terceiros, mantendo o tamanho do pacote final extremamente reduzido.
 
-O Front-end é executado em:
+### 🛡️ 3. O Desafio da Proteção de Rotas e Persistência de Sessão
+Desenvolver o componente `ProtectedRoute.jsx` exigiu atenção redobrada da equipe para mitigar o comportamento de "piscar" telas privadas antes do redirecionamento. Solucionamos este comportamento integrando o componente de guarda diretamente com a leitura síncrona do `localStorage` do navegador e fornecendo feedbacks visuais elegantes através do componente `Loading.jsx` enquanto o estado global de autenticação era validado.
 
-http://localhost:5173
-
-e o Back-end em:
-
-http://localhost:3000
-
-Como são origens diferentes, o Back-end precisa permitir requisições provenientes da origem do Front-end.
-
-Docker não inicia
-
-Verifique se o Docker Desktop está aberto.
-
-Depois execute:
-
-docker --version
-
-e:
-
-docker compose version
-
-Se ambos funcionarem, tente:
-
-docker compose up --build
-
-Porta 5173 já está sendo utilizada
-
-Se a porta 5173 já estiver sendo utilizada por outro processo, será necessário identificar o processo ou alterar o mapeamento de portas definido no Docker.
-
-Não altere somente o endereço exibido no README: o mapeamento deve ser alterado também na configuração do Docker.
-
-Comandos principais
-
-Instalar dependências
-
-npm install
-
-Executar em desenvolvimento
-
-npm run dev
-
-Gerar build
-
-npm run build
-
-Subir com Docker
-
-docker compose up --build
-
-Subir Docker em segundo plano
-
-docker compose up --build -d
-
-Ver containers
-
-docker compose ps
-
-Parar containers
-
-docker compose down
-
-Resumo da instalação
-
-Para executar rapidamente o projeto em ambiente local:
-
-git clone <URL_DO_REPOSITORIO>
-
-cd <NOME_DO_PROJETO>
-
-npm install
-
-Crie o arquivo .env:
-
-VITE_API_URL=http://localhost:3000
-
-Execute o Front-end:
-
-npm run dev
-
-Acesse:
-
-http://localhost:5173
-
-Executando com Docker
-
-Com Docker Desktop iniciado:
-
-docker compose up --build
-
-Depois acesse:
-
-http://localhost:5173
-
-Para parar:
-
-docker compose down
+### 🐳 4. Otimização de Infraestrutura com Imagens Multistage e Nginx
+O grande marco de engenharia no Front-end foi a arquitetura de deploy contida no `Dockerfile`. Em vez de rodar o servidor de desenvolvimento do Vite dentro do container de produção (o que inflaria a imagem e traria riscos de segurança), implementamos o **Build Multistage**. O estágio de build realiza o trabalho pesado e compila o React de forma estática; o estágio de produção descarta o Node.js por completo e injeta apenas os arquivos puros de produção dentro de um servidor **Nginx Alpine** ultra-leve. O resultado foi um container extremamente seguro, veloz e pronto para distribuição em larga escala.
